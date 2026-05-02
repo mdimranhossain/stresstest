@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Stress Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ PC Stress Test Tool</h1>
+            <p class="subtitle">Web-based stress testing for CPU, GPU, Memory & Disk</p>
+        </header>
+
+        <div class="main-content">
+            <!-- System Info Panel -->
+            <div class="panel info-panel">
+                <h2>System Information</h2>
+                <div class="info-tabs">
+                    <button class="tab-btn active" data-tab="hardware">Hardware</button>
+                    <button class="tab-btn" data-tab="display">Display</button>
+                    <button class="tab-btn" data-tab="network">Network</button>
+                    <button class="tab-btn" data-tab="browser">Browser</button>
+                </div>
+
+                <!-- Hardware Tab -->
+                <div id="hardware" class="info-tab-content active">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">CPU Cores:</span>
+                            <span id="cpuCores" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">CPU Model:</span>
+                            <span id="cpuModel" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Total Memory:</span>
+                            <span id="memory" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Device Type:</span>
+                            <span id="deviceType" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">RAM (Device):</span>
+                            <span id="deviceMemory" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Battery Status:</span>
+                            <span id="batteryStatus" class="value">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Display Tab -->
+                <div id="display" class="info-tab-content">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Screen Resolution:</span>
+                            <span id="screenResolution" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Viewport Size:</span>
+                            <span id="viewportSize" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Pixel Density (DPI):</span>
+                            <span id="pixelDensity" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Display Colors:</span>
+                            <span id="displayColors" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Touch Support:</span>
+                            <span id="touchSupport" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Orientation:</span>
+                            <span id="orientation" class="value">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Tab -->
+                <div id="network" class="info-tab-content">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Connection Type:</span>
+                            <span id="connectionType" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Effective Type:</span>
+                            <span id="effectiveType" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Downlink Speed:</span>
+                            <span id="downlinkSpeed" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">RTT:</span>
+                            <span id="rtt" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Online Status:</span>
+                            <span id="onlineStatus" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Save Data:</span>
+                            <span id="saveData" class="value">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Browser Tab -->
+                <div id="browser" class="info-tab-content">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Browser:</span>
+                            <span id="browserName" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Browser Version:</span>
+                            <span id="browserVersion" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Operating System:</span>
+                            <span id="os" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">WebGL Support:</span>
+                            <span id="webglSupport" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">WebGL Version:</span>
+                            <span id="webglVersion" class="value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Local Storage:</span>
+                            <span id="localStorage" class="value">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Selection Panel -->
+            <div class="panel test-panel">
+                <h2>Select Test Type</h2>
+                <div class="test-buttons">
+                    <button class="test-btn" id="cpuTest" data-test="cpu">
+                        <span class="icon">⚡</span>
+                        <span class="text">CPU Test</span>
+                    </button>
+                    <button class="test-btn" id="memoryTest" data-test="memory">
+                        <span class="icon">💾</span>
+                        <span class="text">Memory Test</span>
+                    </button>
+                    <button class="test-btn" id="gpuTest" data-test="gpu">
+                        <span class="icon">🎮</span>
+                        <span class="text">GPU Test</span>
+                    </button>
+                    <button class="test-btn" id="diskTest" data-test="disk">
+                        <span class="icon">💿</span>
+                        <span class="text">Disk Test</span>
+                    </button>
+                    <button class="test-btn" id="allTest" data-test="all">
+                        <span class="icon">🔥</span>
+                        <span class="text">All Tests</span>
+                    </button>
+                </div>
+
+                <div class="test-settings">
+                    <label for="duration">Test Duration (seconds):</label>
+                    <input type="number" id="duration" min="10" max="600" value="60">
+                    
+                    <label for="intensity">Intensity Level:</label>
+                    <select id="intensity">
+                        <option value="light">Light (Low CPU/Memory)</option>
+                        <option value="normal" selected>Normal (Moderate)</option>
+                        <option value="heavy">Heavy (Maximum Load)</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-start">Start Test</button>
+                    <button id="stopBtn" class="btn btn-stop" disabled>Stop Test</button>
+                    <button id="resetBtn" class="btn btn-reset">Reset Results</button>
+                </div>
+            </div>
+
+            <!-- Real-time Metrics Panel -->
+            <div class="panel metrics-panel">
+                <h2>Real-time Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-label">CPU Usage</div>
+                        <div class="metric-bar">
+                            <div id="cpuBar" class="bar-fill"></div>
+                        </div>
+                        <div id="cpuValue" class="metric-value">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Memory Used</div>
+                        <div class="metric-bar">
+                            <div id="memBar" class="bar-fill"></div>
+                        </div>
+                        <div id="memValue" class="metric-value">0 MB</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">GPU Usage</div>
+                        <div class="metric-bar">
+                            <div id="gpuBar" class="bar-fill"></div>
+                        </div>
+                        <div id="gpuValue" class="metric-value">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Disk I/O</div>
+                        <div class="metric-bar">
+                            <div id="diskBar" class="bar-fill"></div>
+                        </div>
+                        <div id="diskValue" class="metric-value">0 MB</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GPU Canvas Test -->
+            <div class="panel gpu-panel" id="gpuPanel" style="display: none;">
+                <h2>GPU Stress Test Visualization</h2>
+                <canvas id="gpuCanvas" width="800" height="400"></canvas>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="panel results-panel">
+                <h2>Test Results</h2>
+                <div class="results-content">
+                    <div id="resultsText" class="results-text">
+                        <p>No test results yet. Select a test and click "Start Test".</p>
+                    </div>
+                    <div class="results-stats">
+                        <div class="stat">
+                            <span class="stat-label">Total CPU Time:</span>
+                            <span id="totalCpuTime" class="stat-value">0.00s</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Peak Memory:</span>
+                            <span id="peakMemory" class="stat-value">0 MB</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Test Status:</span>
+                            <span id="testStatus" class="stat-value">Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>⚠️ Warning: Running intensive stress tests may generate significant heat. Monitor system temperature. Use at your own risk.</p>
+            <p><small>Version 1.0 | Browser-based Stress Test Tool</small></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
